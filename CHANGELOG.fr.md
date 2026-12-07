@@ -11,15 +11,18 @@ Le format s'inspire de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/),
 
 - Prettier et ESLint, avec `npm run format`, `npm run lint` et `npm run check` (vérifications Prettier, ESLint et TypeScript).
 - Intégration continue : GitHub Actions lance `npm run check` et `npm run build` à chaque push et pull request.
+- Lantern parmi les projets principaux (anglais et français), avec son icône, et dans `llms.txt`.
 
 ### Améliorations
 
 - TypeScript 6.0 au lieu de 7.0, car typescript-eslint ne prend pas encore en charge TypeScript 7.
+- Icônes des applications plus légères : le build en fait des copies WebP en 40, 80, 120 et 240 px (avec `sharp`), servies à la taille d'affichage avec `srcset` ; les originaux de `public/icons/` ne changent pas.
 
 ### Corrections
 
 - Le bandeau défilant de la stack ne saute plus sur le côté pendant l'animation du thème jour / nuit : il se met en pause le temps de l'animation.
 - Le lien caché « Aller au contenu » n'apparaît plus en haut de la page sur iPhone.
+- Les versions des projets principaux suivent les dernières releases : elles sont remises à jour dans le navigateur avec la liste des dépôts, sans attendre un nouveau déploiement. Si l'API GitHub ne répond pas au build, la liste et les versions sont reprises de `/api/repos` du site en ligne plutôt que du dernier build.
 
 ## [2.0.0] - 2026-11-22
 

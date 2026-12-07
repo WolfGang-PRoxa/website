@@ -4,16 +4,20 @@
 //   de src/i18n/<langue>.json ; Vite les compile ensuite ;
 // - récupère au build les dépôts GitHub publics et les dernières versions des projets, pour les
 //   écrire directement dans la page (visibles sans JavaScript) et dans dist/data/ ;
-// - après le build : plan du site, et empreintes des scripts en ligne dans la CSP de dist/_headers.
+// - après le build : copies réduites des icônes (dist/icons/<nom>-<taille>.webp), plan du site, et
+//   empreintes des scripts en ligne dans la CSP de dist/_headers.
 import { createHash } from 'node:crypto';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname, join, relative, resolve } from 'node:path';
+import sharp from 'sharp';
 import type { Plugin, ResolvedConfig } from 'vite';
 import {
-  downloadUrl,
+  featuredDownloadHtml,
   escapeHtml,
   filterChipsHtml,
+  ICON_SIZES,
+  iconSrcAttrs,
   isDownloadable,
   repoCardHtml,
   slimRepo,
@@ -111,11 +115,7 @@ const buildContext = (data: BuildData, client: ClientDict) => {
   for (const [key, { repo, fallback }] of Object.entries(data.featured)) {
     const r = data.repos?.find((x) => x.name === repo);
     release[key] = r?.release ? versionLabel(r.release.tag) : (fallback ?? '');
-    const url = downloadUrl({ html_url: r?.html_url ?? `https://github.com/${data.githubUser}/${repo}` });
-    download[key] =
-      r && isDownloadable(r)
-        ? `<a class="link-arrow" href="${escapeHtml(url)}" target="_blank" rel="noopener" data-i18n="client.download">${escapeHtml(client.download || 'Download')}</a>`
-        : '';
+    download[key] = r && isDownloadable(r) ? featuredDownloadHtml(r, client.download) : '';
   }
   const skeleton = '<div class="repo card skeleton"></div>'.repeat(3);
   return {
@@ -167,16 +167,45 @@ export const renderPages = (src: string, site: string, data: BuildData): Record<
       };
       const file = page.single ? join(src, page.single) : join(src, lang, page.path, 'index.html');
       mkdirSync(dirname(file), { recursive: true });
-      // Icônes écrites en dur dans les pages (projets principaux) : même adresse versionnée que dans les cartes
-      const html = Object.values(data.icons).reduce(
-        (out, url) => out.replaceAll(`"${url.split('?')[0]}"`, `"${url}"`),
-        fill(template, ctx, `${page.name}, ${lang}`),
-      );
-      writeFileSync(file, html);
+      writeFileSync(file, withIconSizes(fill(template, ctx, `${page.name}, ${lang}`), data.icons));
       inputs[page.single ? page.name : `${lang}/${page.path}`.replace(/\/$/, '')] = file;
     }
   }
   return inputs;
+};
+
+/* ---------- Icônes ---------- */
+
+/** Icônes écrites en dur dans les pages (projets principaux) : <img src="/icons/<fichier>" width="N">
+    devient la copie réduite à N px (et 2 × N px en srcset), à la même adresse versionnée que dans les cartes */
+const withIconSizes = (html: string, icons: Record<string, string>): string => {
+  const byPath = new Map(Object.values(icons).map((url) => [url.split('?')[0], url]));
+  return html.replace(/<img\b[^>]*>/g, (tag) => {
+    const src = /\ssrc="([^"]+)"/.exec(tag);
+    const width = /\swidth="(\d+)"/.exec(tag);
+    const url = src && byPath.get(src[1]);
+    return url && width ? tag.replace(src[0], ` ${iconSrcAttrs(url, Number(width[1]))}`) : tag;
+  });
+};
+
+/** Copies réduites d'une icône, en WebP carré (l'original reste tel quel) */
+const resizeIcon = (input: Buffer, size: number): Promise<Buffer> =>
+  sharp(input).resize(size, size, { fit: 'cover' }).webp({ quality: 85, effort: 6 }).toBuffer();
+
+/** Écrit <dossier>/<nom>-<taille>.webp pour chaque taille de ICON_SIZES ; renvoie le poids gagné à 40 px et 120 px */
+const writeResizedIcons = async (dir: string, file: string, input: Buffer, log: (msg: string) => void) => {
+  const name = file.replace(/\.\w+$/, '');
+  for (const size of ICON_SIZES) {
+    let out: Buffer;
+    try {
+      out = await resizeIcon(input, size);
+    } catch (err) {
+      // Image illisible par sharp : l'original sous le nom attendu, pour que srcset ne mène pas à une erreur 404
+      log(`Icône ${file} non réduite (${(err as Error).message}) : original recopié`);
+      out = input;
+    }
+    await writeFile(join(dir, `${name}-${size}.webp`), out);
+  }
 };
 
 /* ---------- Données GitHub ---------- */
@@ -280,8 +309,11 @@ const loadBuildData = async (
     );
   } catch (err) {
     try {
+      // /api/repos (liste et releases à jour à l'heure près), sinon la liste figée du dernier build.
       // Les icônes trouvées par l'ancien build ne seront pas republiées : on ne garde que les nôtres
-      repos = (await getJson<Repo[]>(`${site}/data/repos.json`)).map((r) => ({
+      const online = await getJson<Repo[]>(`${site}/api/repos`).catch(() => getJson<Repo[]>(`${site}/data/repos.json`));
+      if (!Array.isArray(online) || !online.length) throw new Error('liste vide', { cause: err });
+      repos = online.map((r) => ({
         ...slimRepo(r),
         icon: icons[r.name] || null,
       }));
@@ -408,6 +440,22 @@ export default function sitePages(options: Options): Plugin {
           server.ws.send({ type: 'full-reload' });
         }
       });
+      // Copies réduites des icônes, générées à la demande (au build, elles sont écrites dans dist/)
+      server.middlewares.use((req, res, next) => {
+        const m = /^\/icons\/([\w.-]+)-(\d+)\.webp(?:\?|$)/.exec(req.url ?? '');
+        const original =
+          m && ICON_SIZES.includes(Number(m[2]))
+            ? readdirSync(options.iconsDir).find((f) => f.replace(/\.(webp|png|jpe?g)$/, '') === m[1])
+            : undefined;
+        if (!m || !original) return next();
+        resizeIcon(readFileSync(join(options.iconsDir, original)), Number(m[2])).then(
+          (buf) => {
+            res.setHeader('Content-Type', 'image/webp');
+            res.end(buf);
+          },
+          (err: Error) => next(err),
+        );
+      });
       server.middlewares.use((req, _res, next) => {
         if (req.url === '/' || req.url?.startsWith('/?')) req.url = `/${options.defaultLang}/${req.url.slice(1)}`;
         next();
@@ -431,6 +479,19 @@ export default function sitePages(options: Options): Plugin {
         JSON.stringify({ repos: data.counts, at: new Date().toISOString() }),
       );
       for (const [file, buf] of repoIconFiles) await writeFile(join(out, 'data', 'icons', file), buf);
+
+      // Copies réduites des icônes d'image (choisies à la main et trouvées dans les dépôts) ; les originaux
+      // restent servis tels quels
+      const rasters: [string, string, Buffer][] = [
+        ...readdirSync(options.iconsDir)
+          .filter((f) => /\.(webp|png|jpe?g)$/.test(f))
+          .map((f): [string, string, Buffer] => [join(out, 'icons'), f, readFileSync(join(options.iconsDir, f))]),
+        ...[...repoIconFiles]
+          .filter(([f]) => /\.(webp|png|jpe?g)$/.test(f))
+          .map(([f, buf]): [string, string, Buffer] => [join(out, 'data', 'icons'), f, buf]),
+      ];
+      await Promise.all(rasters.map(([dir, file, buf]) => writeResizedIcons(dir, file, buf, log)));
+      log(`Icônes réduites (${ICON_SIZES.join(', ')} px) : ${rasters.length}`);
 
       await writeFile(join(out, 'sitemap.xml'), sitemap(options.site, languages(src)));
 

@@ -1,6 +1,15 @@
 import { $, $$, escapeHtml, reduceMotion } from '../lib/dom';
 import { i18n } from '../lib/i18n';
-import { filterChipsHtml, languageCounts, repoCardHtml, timeAgo, visibleRepos } from '../lib/repo-card';
+import { versionLabel } from '../lib/releases';
+import {
+  featuredDownloadHtml,
+  filterChipsHtml,
+  isDownloadable,
+  languageCounts,
+  repoCardHtml,
+  timeAgo,
+  visibleRepos,
+} from '../lib/repo-card';
 import type { Repo } from '../types';
 import { bindSpotlight } from './effects';
 import { addReveal } from './reveal';
@@ -73,6 +82,22 @@ const render = (repos: Repo[], snap: boolean) => {
 
   const last = $('[data-last-push]');
   if (last && repos[0]) last.textContent = timeAgo(repos[0].pushed_at, i18n.locale);
+
+  updateFeatured(repos);
+};
+
+/** Projets principaux : version et lien « Télécharger » écrits au build, remis à jour avec la liste à jour
+    (une release publiée après le dernier déploiement s'affiche sans redéployer le site) */
+const updateFeatured = (repos: Repo[]) => {
+  $$('.feature[data-repo]').forEach((feature) => {
+    const r = repos.find((x) => x.name === feature.dataset.repo);
+    if (!r?.release) return;
+    const version = $('.feature__version', feature);
+    if (version) version.textContent = versionLabel(r.release.tag);
+    const links = $('.feature__links', feature);
+    if (links && isDownloadable(r) && !$('[data-i18n="client.download"]', links))
+      links.insertAdjacentHTML('beforeend', featuredDownloadHtml(r, i18n.t.download));
+  });
 };
 
 const showError = () => {

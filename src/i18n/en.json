@@ -48,6 +48,10 @@
     "imp": {
       "type": "Discord bot · Desktop app",
       "desc": "A Discord music bot that lowers the volume as soon as someone speaks, then brings it back smoothly. Real-time web dashboard: queue, playlists, YouTube, Spotify, SoundCloud, local files, crossfades and loudness matching."
+    },
+    "lantern": {
+      "type": "Windows app",
+      "desc": "Turns a novel into film pre-production: reading the text, breaking it down into scenes and shots, a character bible, then sorting the images generated for each shot. Books sync between PCs with a GitHub or Google account."
     }
   },
   "repos": {
@@ -120,6 +124,9 @@
       },
       "interactive-music-player": {
         "description": "Discord music bot that lowers the volume when people speak, with a real-time web dashboard."
+      },
+      "lantern": {
+        "description": "Turns a novel into film pre-production: scenes, shots, character bible and generated images."
       }
     },
     "contrib": {

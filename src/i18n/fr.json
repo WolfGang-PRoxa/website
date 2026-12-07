@@ -48,6 +48,10 @@
     "imp": {
       "type": "Bot Discord · Application de bureau",
       "desc": "Un bot de musique pour Discord qui baisse le volume dès que quelqu'un parle, puis le remonte en douceur. Tableau de bord web en temps réel : file d'attente, playlists, YouTube, Spotify, SoundCloud, fichiers locaux, fondus enchaînés et volume harmonisé."
+    },
+    "lantern": {
+      "type": "Application Windows",
+      "desc": "Transforme un roman en préproduction de film : lecture du texte, découpage en scènes et en plans, bible des personnages, puis tri des images générées pour chaque plan. Les livres se synchronisent entre PC avec un compte GitHub ou Google."
     }
   },
   "repos": {
@@ -123,6 +127,9 @@
       },
       "interactive-music-player": {
         "description": "Bot Discord de musique qui baisse le volume quand on parle, avec un tableau de bord web en temps réel."
+      },
+      "lantern": {
+        "description": "Transforme un roman en préproduction de film : scènes, plans, bible des personnages et images générées."
       }
     },
     "contrib": {

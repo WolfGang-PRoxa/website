@@ -46,7 +46,7 @@
     </header>
 
     <div class="featured">
-      <article class="feature card spotlight reveal" style="--i: 1; --hue: 265">
+      <article data-repo="minecraft-modding-manager" class="feature card spotlight reveal" style="--i: 1; --hue: 265">
         <div class="feature__visual" aria-hidden="true">
           <div class="feature__orb"></div>
           <img
@@ -85,7 +85,7 @@
         </div>
       </article>
 
-      <article class="feature card spotlight reveal" style="--i: 2; --hue: 215">
+      <article data-repo="universal-learn-academy" class="feature card spotlight reveal" style="--i: 2; --hue: 215">
         <div class="feature__visual" aria-hidden="true">
           <div class="feature__orb"></div>
           <img
@@ -124,7 +124,7 @@
         </div>
       </article>
 
-      <article class="feature card spotlight reveal" style="--i: 3; --hue: 300">
+      <article data-repo="interactive-music-player" class="feature card spotlight reveal" style="--i: 3; --hue: 300">
         <div class="feature__visual" aria-hidden="true">
           <div class="feature__orb"></div>
           <img
@@ -159,6 +159,44 @@
               >{{ featured.source }}</a
             >
             {{ build.download.imp }}
+          </div>
+        </div>
+      </article>
+      <article data-repo="lantern" class="feature card spotlight reveal" style="--i: 4; --hue: 32">
+        <div class="feature__visual" aria-hidden="true">
+          <div class="feature__orb"></div>
+          <img
+            class="feature__logo"
+            src="/icons/lantern.webp"
+            alt=""
+            width="120"
+            height="120"
+            loading="lazy"
+            decoding="async"
+          />
+          <span class="feature__version">{{ build.release.lantern }}</span>
+        </div>
+        <div class="feature__body">
+          <p class="feature__type" data-i18n="featured.lantern.type">{{ featured.lantern.type }}</p>
+          <h3>Lantern</h3>
+          <p data-i18n="featured.lantern.desc">{{ featured.lantern.desc }}</p>
+          <ul class="tags">
+            <li>TypeScript</li>
+            <li>Electron</li>
+            <li>React</li>
+            <li>Express</li>
+            <li>Cloudflare Workers</li>
+          </ul>
+          <div class="feature__links">
+            <a
+              class="link-arrow"
+              href="https://github.com/WolfGang-PRoxa/lantern"
+              target="_blank"
+              rel="noopener"
+              data-i18n="featured.source"
+              >{{ featured.source }}</a
+            >
+            {{ build.download.lantern }}
           </div>
         </div>
       </article>

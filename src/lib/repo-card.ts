@@ -29,6 +29,27 @@ export const colorOf = (lang: string) => LANG_COLORS[lang] || '#8b8b9b';
 const ENTITIES: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 export const escapeHtml = (value: unknown): string => String(value).replace(/[&<>"']/g, (c) => ENTITIES[c]);
 
+/** Tailles (px) des copies réduites des icônes, générées au build (voir scripts/pages.ts) */
+export const ICON_SIZES = [40, 80, 120, 240];
+
+// /icons/<nom>.webp?v=<empreinte> ou /data/icons/<nom>.png : icône d'image (pas un SVG) dont le build fait des copies
+const RASTER_ICON = /^(\/(?:data\/)?icons\/[\w.-]+?)\.(?:webp|png|jpe?g)(\?v=\w+)?$/;
+
+/** Adresse de la copie réduite d'une icône d'image : /icons/<nom>-<taille>.webp?v=<empreinte> */
+export const resizedIconUrl = (url: string, size: number): string | null => {
+  const m = RASTER_ICON.exec(url);
+  return m ? `${m[1]}-${size}.webp${m[2] ?? ''}` : null;
+};
+
+/** Attributs src et srcset d'une icône affichée à `size` px : copie à la taille d'affichage, et le double
+    pour les écrans haute densité. Icône SVG ou taille non générée : l'icône d'origine. */
+export const iconSrcAttrs = (url: string, size: number): string => {
+  const x1 = ICON_SIZES.includes(size) ? resizedIconUrl(url, size) : null;
+  const x2 = ICON_SIZES.includes(size * 2) ? resizedIconUrl(url, size * 2) : null;
+  if (!x1) return `src="${escapeHtml(url)}"`;
+  return `src="${escapeHtml(x1)}"${x2 ? ` srcset="${escapeHtml(x2)} 2x"` : ''}`;
+};
+
 const BOOK_ICON =
   '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h12"/></svg>';
 
@@ -59,6 +80,10 @@ export const isDownloadable = (r: Repo) => !!r.release && r.release.assets > 0;
 
 /** Lien de téléchargement (page de la dernière release, où l'on choisit son fichier) */
 export const downloadUrl = (r: Pick<Repo, 'html_url'>) => `${r.html_url}/releases/latest`;
+
+/** Lien « Télécharger » d'un projet principal */
+export const featuredDownloadHtml = (r: Pick<Repo, 'html_url'>, label?: string) =>
+  `<a class="link-arrow" href="${escapeHtml(downloadUrl(r))}" target="_blank" rel="noopener" data-i18n="client.download">${escapeHtml(label || 'Download')}</a>`;
 
 export const timeAgo = (iso: string, locale: string, now = Date.now()) => {
   const diff = (now - new Date(iso).getTime()) / 1000;
@@ -97,7 +122,7 @@ export const repoCardHtml = (r: Repo, i: number, t: ClientDict, icon?: string | 
     <div class="repo__top">
       ${
         src
-          ? `<span class="repo__icon repo__icon--img"><img src="${escapeHtml(src)}" alt="" width="40" height="40" loading="lazy" decoding="async"></span>`
+          ? `<span class="repo__icon repo__icon--img"><img ${iconSrcAttrs(src, 40)} alt="" width="40" height="40" loading="lazy" decoding="async"></span>`
           : `<span class="repo__icon">${BOOK_ICON}</span>`
       }
       <span class="repo__ext" aria-hidden="true">↗</span>

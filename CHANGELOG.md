@@ -11,15 +11,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - Prettier and ESLint, with `npm run format`, `npm run lint` and `npm run check` (Prettier, ESLint and TypeScript checks).
 - Continuous integration: GitHub Actions runs `npm run check` and `npm run build` on every push and pull request.
+- Lantern among the main projects (English and French), with its icon, and in `llms.txt`.
 
 ### Changed
 
 - TypeScript 6.0 instead of 7.0, because typescript-eslint does not support TypeScript 7 yet.
+- Lighter app icons: the build makes WebP copies at 40, 80, 120 and 240 px (with `sharp`), served at display size with `srcset`; the originals in `public/icons/` are unchanged.
 
 ### Fixed
 
 - The scrolling stack banner no longer jumps sideways while the light / dark theme animation plays: it pauses during the animation.
 - The hidden "Skip to content" link no longer shows at the top of the page on iPhone.
+- The main projects' versions follow the latest releases: they are refreshed in the browser along with the repository list, without waiting for a new deployment. If the GitHub API does not answer during the build, the list and versions come from the live site's `/api/repos` instead of the last build.
 
 ## [2.0.0] - 2026-11-22
 

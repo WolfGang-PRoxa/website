@@ -17,9 +17,10 @@ export default defineConfig({
       githubUser: 'WolfGang-PRoxa',
       iconsDir: 'public/icons',
       featured: {
-        mm: { repo: 'minecraft-modding-manager', fallback: 'v2.5.0' },
-        ula: { repo: 'universal-learn-academy', fallback: 'v2.6.1' },
-        imp: { repo: 'interactive-music-player', fallback: 'v0.0.1' },
+        mm: { repo: 'minecraft-modding-manager', fallback: 'v2.7.0' },
+        ula: { repo: 'universal-learn-academy', fallback: 'v2.13.0' },
+        imp: { repo: 'interactive-music-player', fallback: 'v0.1.0' },
+        lantern: { repo: 'lantern', fallback: 'v0.14.0' },
       },
     }),
   ],
