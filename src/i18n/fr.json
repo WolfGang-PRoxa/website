@@ -37,6 +37,7 @@
     "title": "Projets principaux",
     "source": "Code source",
     "download": "Télécharger",
+    "play": "Jouer dans le navigateur",
     "mm": {
       "type": "Application Windows",
       "desc": "Installe en un clic des modpacks Minecraft publiés sur GitHub directement dans CurseForge, et les met à jour sans perdre mondes ni réglages. Un Studio intégré aide les auteurs à publier sur GitHub, CurseForge, Modrinth et Hangar."
@@ -52,6 +53,10 @@
     "lantern": {
       "type": "Application Windows",
       "desc": "Transforme un roman en préproduction de film : lecture du texte, découpage en scènes et en plans, bible des personnages, puis tri des images générées pour chaque plan. Les livres se synchronisent entre PC avec un compte GitHub ou Google."
+    },
+    "undercover": {
+      "type": "Jeu web · Téléphone",
+      "desc": "Le jeu de soirée aux mots secrets, dans le navigateur, un téléphone par joueur. Salons rejoints par code, lien ou QR code, votes en direct, réglages que le maître change en pleine partie, salons publics, amis, classement et joueurs autour de soi."
     }
   },
   "repos": {
@@ -130,6 +135,10 @@
       },
       "lantern": {
         "description": "Transforme un roman en préproduction de film : scènes, plans, bible des personnages et images générées."
+      },
+      "undercover-web": {
+        "title": "Undercover web",
+        "description": "Le jeu de soirée Undercover dans le navigateur, un téléphone par joueur, avec salons en direct et amis."
       }
     },
     "contrib": {

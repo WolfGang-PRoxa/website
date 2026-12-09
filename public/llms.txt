@@ -15,6 +15,7 @@ I mostly work with TypeScript, JavaScript, React, Electron and Node.js, plus Pyt
 - [Universal Learn Academy](https://github.com/WolfGang-PRoxa/universal-learn-academy): desktop app (Electron, Windows and Linux) with formatted courses, quizzes and interactive exercises, running answer code locally and using Claude for help, grading and new quizzes.
 - [Interactive Music Player](https://github.com/WolfGang-PRoxa/interactive-music-player): Discord music bot (Node.js, discord.js) that lowers the volume when people speak, with a real-time web dashboard and a desktop app (Tauri).
 - [Lantern](https://github.com/WolfGang-PRoxa/lantern): Windows app (TypeScript, Electron, React) that turns a novel into film pre-production: scenes and shots, a character bible, then the images generated for each shot. Books sync between PCs with a GitHub or Google account.
+- [Undercover](https://undercover.romainpiau.dev): the Undercover party game in the browser (TypeScript, Svelte, Cloudflare Workers, Durable Objects, D1), one phone per player: rooms joined by code, link or QR code, live votes, host settings during the game, public rooms, friends and a leaderboard.
 
 ## Contact
 

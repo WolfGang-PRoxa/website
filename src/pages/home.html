@@ -200,6 +200,44 @@
           </div>
         </div>
       </article>
+      <article data-repo="undercover-web" class="feature card spotlight reveal" style="--i: 5; --hue: 350">
+        <div class="feature__visual" aria-hidden="true">
+          <div class="feature__orb"></div>
+          <img
+            class="feature__logo"
+            src="/icons/undercover-web.webp"
+            alt=""
+            width="120"
+            height="120"
+            loading="lazy"
+            decoding="async"
+          />
+          <span class="feature__version">{{ build.release.undercover }}</span>
+        </div>
+        <div class="feature__body">
+          <p class="feature__type" data-i18n="featured.undercover.type">{{ featured.undercover.type }}</p>
+          <h3>Undercover</h3>
+          <p data-i18n="featured.undercover.desc">{{ featured.undercover.desc }}</p>
+          <ul class="tags">
+            <li>TypeScript</li>
+            <li>Svelte</li>
+            <li>Cloudflare Workers</li>
+            <li>Durable Objects</li>
+            <li>D1</li>
+          </ul>
+          <div class="feature__links">
+            <a
+              class="link-arrow"
+              href="https://undercover.romainpiau.dev"
+              target="_blank"
+              rel="noopener"
+              data-i18n="featured.play"
+              >{{ featured.play }}</a
+            >
+            {{ build.source.undercover }}
+          </div>
+        </div>
+      </article>
     </div>
   </section>
 

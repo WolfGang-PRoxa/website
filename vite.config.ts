@@ -21,6 +21,8 @@ export default defineConfig({
         ula: { repo: 'universal-learn-academy', fallback: 'v2.13.0' },
         imp: { repo: 'interactive-music-player', fallback: 'v0.1.0' },
         lantern: { repo: 'lantern', fallback: 'v0.14.0' },
+        // Appli web sans release : version de package.json sur main (branche en ligne), sinon celle-ci
+        undercover: { repo: 'undercover-web', fallback: 'v0.6.0', packageVersion: 'main' },
       },
     }),
   ],

@@ -37,6 +37,7 @@
     "title": "Main projects",
     "source": "Source code",
     "download": "Download",
+    "play": "Play in the browser",
     "mm": {
       "type": "Windows app",
       "desc": "Installs Minecraft modpacks published on GitHub straight into CurseForge in one click, and updates them without losing worlds or settings. A built-in Studio helps authors publish to GitHub, CurseForge, Modrinth and Hangar."
@@ -52,6 +53,10 @@
     "lantern": {
       "type": "Windows app",
       "desc": "Turns a novel into film pre-production: reading the text, breaking it down into scenes and shots, a character bible, then sorting the images generated for each shot. Books sync between PCs with a GitHub or Google account."
+    },
+    "undercover": {
+      "type": "Web game · Phone",
+      "desc": "The secret word party game, played in the browser with one phone per player. Rooms joined by code, link or QR code, live votes, settings the host can change mid-game, public rooms, friends, a leaderboard and players nearby."
     }
   },
   "repos": {
@@ -127,6 +132,10 @@
       },
       "lantern": {
         "description": "Turns a novel into film pre-production: scenes, shots, character bible and generated images."
+      },
+      "undercover-web": {
+        "title": "Undercover web",
+        "description": "The Undercover party game in the browser, one phone per player, with live rooms and friends."
       }
     },
     "contrib": {

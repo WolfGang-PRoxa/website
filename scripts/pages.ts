@@ -44,8 +44,10 @@ interface Options {
   githubUser: string;
   /** Dossier des icônes choisies à la main (servies sous /icons/) */
   iconsDir: string;
-  /** Projets mis en avant : clé utilisée dans les pages → dépôt, et version affichée si GitHub ne répond pas */
-  featured: Record<string, { repo: string; fallback?: string }>;
+  /** Projets mis en avant : clé utilisée dans les pages → dépôt, et version affichée si GitHub ne répond pas.
+      packageVersion : branche dont package.json donne la version quand le dépôt n'a pas de release
+      (appli web déployée depuis cette branche) */
+  featured: Record<string, { repo: string; fallback?: string; packageVersion?: string }>;
 }
 
 /* ---------- Pages ---------- */
@@ -104,18 +106,25 @@ interface BuildData {
   counts: RepoCounts | null;
   icons: Record<string, string>;
   featured: Options['featured'];
+  /** Version lue dans package.json, pour les projets mis en avant qui le demandent (packageVersion) */
+  versions: Record<string, string>;
   githubUser: string;
 }
 
-const buildContext = (data: BuildData, client: ClientDict) => {
+const buildContext = (data: BuildData, client: ClientDict, sourceLabel: string) => {
   const repos = data.repos ? visibleRepos(data.repos) : [];
-  // Projets mis en avant : version publiée et lien « Télécharger » s'il y a des fichiers à télécharger
+  // Projets mis en avant : version publiée et lien « Télécharger » s'il y a des fichiers à télécharger ;
+  // lien « Code source » seulement si le dépôt est public (pour les pages qui l'écrivent par {{ build.source.<clé> }})
   const release: Record<string, string> = {};
   const download: Record<string, string> = {};
+  const source: Record<string, string> = {};
   for (const [key, { repo, fallback }] of Object.entries(data.featured)) {
     const r = data.repos?.find((x) => x.name === repo);
-    release[key] = r?.release ? versionLabel(r.release.tag) : (fallback ?? '');
+    release[key] = r?.release ? versionLabel(r.release.tag) : (data.versions[key] ?? fallback ?? '');
     download[key] = r && isDownloadable(r) ? featuredDownloadHtml(r, client.download) : '';
+    source[key] = r
+      ? `<a class="link-arrow" href="${escapeHtml(r.html_url)}" target="_blank" rel="noopener" data-i18n="featured.source">${escapeHtml(sourceLabel)}</a>`
+      : '';
   }
   const skeleton = '<div class="repo card skeleton"></div>'.repeat(3);
   return {
@@ -128,6 +137,7 @@ const buildContext = (data: BuildData, client: ClientDict) => {
     chips: filterChipsHtml(repos, client),
     release,
     download,
+    source,
   };
 };
 
@@ -163,7 +173,7 @@ export const renderPages = (src: string, site: string, data: BuildData): Record<
         homeHref: home ? '#top' : `/${lang}/`,
         xDefault: home ? `${site}/` : `${site}/en/${page.path}`,
         active: Object.fromEntries(langs.map((l) => [l, l === lang ? 'is-active' : ''])),
-        build: buildContext(data, dict.client as ClientDict),
+        build: buildContext(data, dict.client as ClientDict, String(get(dict, 'featured.source') ?? 'Source code')),
       };
       const file = page.single ? join(src, page.single) : join(src, lang, page.path, 'index.html');
       mkdirSync(dirname(file), { recursive: true });
@@ -353,7 +363,34 @@ const loadBuildData = async (
     `Nombre de dépôts : ${counts ? `${counts.public} publics, ${counts.private ?? '?'} privés (jeton : ${counts.auth ?? '?'})` : 'inconnu'}`,
   );
 
-  return { repos, counts, icons, featured, githubUser };
+  // 5. version des projets sans release (applis web) : package.json de leur branche déployée.
+  // Dépôt privé sans jeton qui le voit : la version de secours (fallback)
+  const versions: Record<string, string> = {};
+  await Promise.all(
+    Object.entries(featured).map(async ([key, { repo, packageVersion: branch }]) => {
+      if (!branch) return;
+      const fullName = `${githubUser}/${repo}`;
+      try {
+        const pkg = await getJson<{ version?: string }>(
+          process.env.GITHUB_TOKEN
+            ? `https://api.github.com/repos/${fullName}/contents/package.json?ref=${encodeURIComponent(branch)}`
+            : `https://raw.githubusercontent.com/${fullName}/${encodeURIComponent(branch)}/package.json`,
+          process.env.GITHUB_TOKEN ? { ...githubHeaders(), Accept: 'application/vnd.github.raw+json' } : {},
+        );
+        if (pkg.version) versions[key] = versionLabel(pkg.version);
+      } catch (err) {
+        log(`Version de ${repo} (package.json, ${branch}) inconnue (${(err as Error).message}) : version de secours`);
+      }
+    }),
+  );
+  if (Object.keys(versions).length)
+    log(
+      `Versions lues dans package.json : ${Object.entries(versions)
+        .map(([k, v]) => `${k} ${v}`)
+        .join(', ')}`,
+    );
+
+  return { repos, counts, icons, featured, versions, githubUser };
 };
 
 /* ---------- Après le build ---------- */

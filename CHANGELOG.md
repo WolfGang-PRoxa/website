@@ -12,6 +12,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Prettier and ESLint, with `npm run format`, `npm run lint` and `npm run check` (Prettier, ESLint and TypeScript checks).
 - Continuous integration: GitHub Actions runs `npm run check` and `npm run build` on every push and pull request.
 - Lantern among the main projects (English and French), with its icon, and in `llms.txt`.
+- Undercover (web) among the main projects (English and French), with its icon, a "Play in the browser" link to undercover.romainpiau.dev, and in `llms.txt`. Its version comes from `package.json` on its `main` branch (it has no releases); its "Source code" link only shows once the repository is public.
 
 ### Changed
 
