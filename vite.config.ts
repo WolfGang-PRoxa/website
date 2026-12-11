@@ -22,7 +22,7 @@ export default defineConfig({
         imp: { repo: 'interactive-music-player', fallback: 'v0.1.0' },
         lantern: { repo: 'lantern', fallback: 'v0.14.0' },
         // Appli web sans release : version de package.json sur main (branche en ligne), sinon celle-ci
-        undercover: { repo: 'undercover-web', fallback: 'v0.7.0', packageVersion: 'main' },
+        undercover: { repo: 'undercover-web', fallback: 'v0.8.0', packageVersion: 'main' },
       },
     }),
   ],
