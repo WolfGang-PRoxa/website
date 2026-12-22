@@ -14,6 +14,7 @@ Le format s'inspire de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/),
 - Lantern parmi les projets principaux (anglais et français), avec son icône, et dans `llms.txt`.
 - Undercover (web) parmi les projets principaux (anglais et français), avec son icône, un lien « Jouer dans le navigateur » vers undercover.romainpiau.dev, et dans `llms.txt`. Sa version vient du `package.json` de sa branche `main` (il n'a pas de release) ; son lien « Code source » n'apparaît qu'une fois le dépôt public.
 - Lien « Buy Me a Coffee » dans le pied de page.
+- Icône du site en PNG 1024 px (`public/icon-1024.png`), tirée de `favicon.svg` ; les pages ne la chargent pas.
 - Tests de mise en page (`npm run test:layout`, lancés par la CI) : chaque page, en français et en anglais, est ouverte dans Chrome à 390, 1100, 1600 et 2560 px pour vérifier que rien ne déborde, n'est coupé ni superposé, et que le contenu occupe la largeur.
 
 ### Améliorations
@@ -22,6 +23,7 @@ Le format s'inspire de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/),
 - Icônes des applications plus légères : le build en fait des copies WebP en 40, 80, 120 et 240 px (avec `sharp`), servies à la taille d'affichage avec `srcset` ; les originaux de `public/icons/` ne changent pas.
 - Grands écrans : les projets principaux passent sur deux colonnes quand la place le permet, et les mentions légales occupent la largeur en colonnes au lieu d'une colonne étroite au milieu.
 - Le script n'oblige plus le navigateur à calculer la mise en page pendant le chargement.
+- Le paquet s'appelle `website`, comme le dépôt (au lieu de `romainpiau.dev`).
 
 ### Corrections
 
