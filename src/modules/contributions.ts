@@ -115,8 +115,7 @@ export const initContributions = async () => {
 
   stat.hidden = false;
   renderText();
-  render();
-  new ResizeObserver(render).observe(grid);
+  new ResizeObserver(render).observe(grid); // appelle render() une première fois, avant l'affichage
   i18n.onChange(renderText);
 
   // Infobulle : nombre de contributions et date de la case survolée
@@ -158,7 +157,7 @@ export const initContributions = async () => {
   // On n'utilise pas « click » : Safari sur iPhone ne l'envoie pas sur ces cases.
   let down: { x: number; y: number } | null = null;
   let pinnedScroll = 0;
-  let width = innerWidth;
+  let pinnedWidth = 0;
   grid.addEventListener('pointerdown', (e) => {
     down = e.pointerType === 'mouse' ? null : { x: e.clientX, y: e.clientY };
   });
@@ -178,6 +177,7 @@ export const initContributions = async () => {
     hideTip();
     pinned = cell;
     pinnedScroll = scrollY;
+    pinnedWidth = innerWidth;
     cell.classList.add('is-pinned');
     showTip(cell);
   });
@@ -197,8 +197,7 @@ export const initContributions = async () => {
     { passive: true },
   );
   window.addEventListener('resize', () => {
-    if (innerWidth === width) return; // la barre d'adresse du téléphone qui se replie ne compte pas
-    width = innerWidth;
-    if (pinned) hideTip();
+    // La barre d'adresse du téléphone qui se replie ne compte pas : seule la largeur est comparée
+    if (pinned && innerWidth !== pinnedWidth) hideTip();
   });
 };

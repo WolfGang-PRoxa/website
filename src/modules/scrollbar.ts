@@ -52,8 +52,6 @@ export const initScrollbar = () => {
     }, IDLE);
   };
 
-  measure();
-  place();
   addEventListener(
     'scroll',
     () => {
@@ -66,7 +64,7 @@ export const initScrollbar = () => {
     measure();
     schedule();
   });
-  // La hauteur de la page change (dépôts chargés, changement de langue…)
+  // Première mesure, puis à chaque changement de hauteur de la page (dépôts chargés, changement de langue…)
   new ResizeObserver(() => {
     measure();
     schedule();

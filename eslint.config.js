@@ -18,7 +18,7 @@ export default defineConfig(
   },
   {
     // Outils de build (plugin Vite, config) : Node
-    files: ['scripts/**/*.ts', 'vite.config.ts', 'eslint.config.js'],
+    files: ['scripts/**/*.ts', 'tests/**/*.ts', 'vite.config.ts', 'eslint.config.js'],
     languageOptions: { globals: { ...globals.node } },
   },
   {

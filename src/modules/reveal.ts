@@ -74,7 +74,7 @@ export const addReveal = (el: HTMLElement, delay = 0, snap = false) => {
     el.classList.add('is-static');
     return;
   }
-  const i = Math.min(parseFloat(getComputedStyle(el).getPropertyValue('--i')) || 0, 3);
+  const i = Math.min(parseFloat(el.style.getPropertyValue('--i')) || 0, 3);
   items.push({ el, p: 0, y: SHIFT, i, snap, start: performance.now() + delay });
   request();
 };

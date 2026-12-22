@@ -28,6 +28,7 @@ On y trouve mes projets phares et la liste de tous mes dépôts GitHub publics, 
 | `functions/index.ts`                      | Choisit la langue de `/` (choix FR / EN d'abord, puis pays, anglais par défaut)                                                           |
 | `functions/_middleware.ts`                | Redirige `www.romainpiau.dev` et `romainpiau.pages.dev` vers `romainpiau.dev`                                                             |
 | `functions/api/`                          | `/api/repos` (dépôts à jour à l'heure près) et `/api/contributions` (calendrier GitHub)                                                   |
+| `tests/`                                  | Tests de mise en page                                                                                                                     |
 
 ## Lancer en local
 
@@ -41,6 +42,7 @@ npm run preview  # sert le build
 npm run format   # formate le code avec Prettier
 npm run lint     # analyse le code avec ESLint
 npm run check    # vérifications Prettier, ESLint et TypeScript (lancées par la CI à chaque push)
+npm run test:layout  # tests de mise en page dans Chrome, après un build (CHROMIUM_PATH pour un autre Chromium)
 ```
 
 Le serveur de développement répond sur `/fr/` et `/en/`. La détection automatique de la langue ne fonctionne que sur Cloudflare.

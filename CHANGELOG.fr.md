@@ -13,17 +13,23 @@ Le format s'inspire de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/),
 - Intégration continue : GitHub Actions lance `npm run check` et `npm run build` à chaque push et pull request.
 - Lantern parmi les projets principaux (anglais et français), avec son icône, et dans `llms.txt`.
 - Undercover (web) parmi les projets principaux (anglais et français), avec son icône, un lien « Jouer dans le navigateur » vers undercover.romainpiau.dev, et dans `llms.txt`. Sa version vient du `package.json` de sa branche `main` (il n'a pas de release) ; son lien « Code source » n'apparaît qu'une fois le dépôt public.
+- Lien « Buy Me a Coffee » dans le pied de page.
+- Tests de mise en page (`npm run test:layout`, lancés par la CI) : chaque page, en français et en anglais, est ouverte dans Chrome à 390, 1100, 1600 et 2560 px pour vérifier que rien ne déborde, n'est coupé ni superposé, et que le contenu occupe la largeur.
 
 ### Améliorations
 
 - TypeScript 6.0 au lieu de 7.0, car typescript-eslint ne prend pas encore en charge TypeScript 7.
 - Icônes des applications plus légères : le build en fait des copies WebP en 40, 80, 120 et 240 px (avec `sharp`), servies à la taille d'affichage avec `srcset` ; les originaux de `public/icons/` ne changent pas.
+- Grands écrans : les projets principaux passent sur deux colonnes quand la place le permet, et les mentions légales occupent la largeur en colonnes au lieu d'une colonne étroite au milieu.
+- Le script n'oblige plus le navigateur à calculer la mise en page pendant le chargement.
 
 ### Corrections
 
 - Le bandeau défilant de la stack ne saute plus sur le côté pendant l'animation du thème jour / nuit : il se met en pause le temps de l'animation.
 - Le lien caché « Aller au contenu » n'apparaît plus en haut de la page sur iPhone.
 - Les versions des projets principaux suivent les dernières releases : elles sont remises à jour dans le navigateur avec la liste des dépôts, sans attendre un nouveau déploiement. Si l'API GitHub ne répond pas au build, la liste et les versions sont reprises de `/api/repos` du site en ligne plutôt que du dernier build.
+- Sur les téléphones d'environ 390 px de large, le nom du site ne touche plus le bouton FR / EN.
+- CV Studio retrouve son icône, son nom et sa description dans la liste des dépôts (son dépôt a été renommé `cv-studio`).
 
 ## [2.0.0] - 2026-11-22
 

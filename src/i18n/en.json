@@ -109,7 +109,7 @@
         "title": "Modding Manager",
         "description": "Installs Minecraft modpacks into CurseForge in one click and helps their authors publish them."
       },
-      "cv": {
+      "cv-studio": {
         "title": "CV Studio",
         "description": "Desktop app to keep a master résumé and generate tailored variants."
       },

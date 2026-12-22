@@ -59,7 +59,7 @@ export const initNavigation = () => {
   // Fond de la barre au défilement
   const nav = $('.nav');
   const onScroll = () => nav?.classList.toggle('is-scrolled', window.scrollY > 10);
-  onScroll();
+  requestAnimationFrame(onScroll); // lire scrollY dès le chargement forcerait une mise en page
   window.addEventListener('scroll', onScroll, { passive: true });
 
   // Lien de la section en cours

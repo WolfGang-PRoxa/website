@@ -16,5 +16,5 @@
     "allowImportingTsExtensions": true,
     "noEmit": true
   },
-  "include": ["src", "scripts", "functions", "vite.config.ts"]
+  "include": ["src", "scripts", "tests", "functions", "vite.config.ts"]
 }

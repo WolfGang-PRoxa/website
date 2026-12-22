@@ -28,6 +28,7 @@ It showcases my featured projects and lists all my public GitHub repositories, w
 | `functions/index.ts`                      | Picks the language for `/` (FR / EN choice first, then country, English by default)                                                    |
 | `functions/_middleware.ts`                | Redirects `www.romainpiau.dev` and `romainpiau.pages.dev` to `romainpiau.dev`                                                          |
 | `functions/api/`                          | `/api/repos` (repositories, refreshed hourly) and `/api/contributions` (GitHub calendar)                                               |
+| `tests/`                                  | Layout tests                                                                                                                           |
 
 ## Run it locally
 
@@ -41,6 +42,7 @@ npm run preview  # serve the build
 npm run format   # format the code with Prettier
 npm run lint     # lint with ESLint
 npm run check    # Prettier, ESLint and TypeScript checks (run by the CI on every push)
+npm run test:layout  # layout tests in Chrome, after a build (CHROMIUM_PATH to use another Chromium)
 ```
 
 The dev server opens on `/en/` and `/fr/`. The automatic language detection only runs on Cloudflare.

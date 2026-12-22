@@ -16,3 +16,5 @@ jobs:
       - run: npm ci
       - run: npm run check
       - run: npm run build
+      # Chrome est déjà installé sur les machines de GitHub
+      - run: npm run test:layout
